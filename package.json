@@ -1,0 +1,40 @@
+{
+  "name": "btp_be_cntrl",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.15.5",
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/hana-client": "^2.26.25",
+    "@sap/xssec": "^4.11.2",
+    "express": "^4",
+    "hdb": "^2.26.2",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "@sap/hdi-deploy": "4.9.5"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": "hana",
+      "auth": {
+        "kind": "basic",
+        "users": {
+          "admin": {
+            "password": "admin"
+          }
+        }
+      }
+    },
+    "hana": {
+      "deploy-format": "hdbtable"
+    }
+  }
+}

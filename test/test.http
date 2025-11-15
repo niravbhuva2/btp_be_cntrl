@@ -1,0 +1,40 @@
+### Get Metadata
+
+GET http://localhost:4004/odata/v4/my-controller/$metadata
+
+### Get Output Data
+
+POST  http://localhost:4004/odata/v4/my-controller/MarkAsobsolete
+
+### media operation 
+POST  http://localhost:4004/odata/v4/my-controller/MediaFile
+Content-Type: application/json
+
+{
+    "mediaType" : "pdf",
+    "fileName" : "test.pdf"
+}
+
+###
+
+PUT http://localhost:4004/odata/v4/my-controller/MediaFile(77ae76c5-9f9e-4c38-bc22-9c6a66f31a2d)/content
+Content-Type: application/pdf
+
+< ../srv/test.pdf
+
+
+### get metadata in form of v2
+
+GET http://localhost:4004/odata/v2/my-controller/$metadata
+
+### 
+POST  http://localhost:4004/odata/v2/my-controller/MediaFile
+slug: MyTestPDF.pdf
+Content-Type: application/pdf
+
+< ../srv/test.pdf
+
+{
+    "mediaType" : "pdf",
+    "fileName" : "test.pdf"
+}
